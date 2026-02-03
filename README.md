@@ -1,117 +1,58 @@
-# Attention Mechanism 🧠
+# Tweet Sentiment Analysis 🐦💬
 
 ## 📌 Project Overview
-This project introduces the **Attention mechanism**, a core component of modern sequence models like **Transformers**.  
-You will learn how attention works, implement positional encodings, and build machine translation models using **RNNs with attention**.  
+This project introduces **Natural Language Processing (NLP)** and applies it to **sentiment analysis of tweets**.  
+You will learn text preprocessing, vectorization, similarity analysis, and building machine learning models to classify tweets as positive, negative, or neutral.
 
 ---
 
 ## 📂 Contents
-1. **Machine Translation before Attention**  
-2. **How Attention Works**  
-3. **Positional Encoding**  
-4. **Attention for Temporal Sequences**  
-5. **Multi-Head Attention**  
+1. **Text Preprocessing** – cleaning, stemming, lemmatization, stop-words  
+2. **Vectorization** – Bag-of-Words, TF-IDF, n-grams, Word2Vec  
+3. **Similarity Analysis** – cosine similarity between tweets  
+4. **Machine Learning** – classification models for sentiment analysis  
+5. **Evaluation** – accuracy and model performance metrics  
 
 ---
 
 ## 🎯 Goals
-- Understand limitations of vanilla RNNs for sequence tasks  
-- Learn **Attention**, **Self-Attention**, and **Multi-Head Attention**  
-- Implement positional encoding with sine/cosine and trainable weights  
-- Build machine translation models using RNN Encoder-Decoder with attention  
-- Visualize attention weights and analyze translation quality  
+- Preprocess textual data for ML tasks  
+- Transform text into numeric feature vectors  
+- Analyze similarity between tweets  
+- Train and evaluate ML models for sentiment classification  
 
 ---
 
 ## ⚙️ Instructions
 - Use **Python 3**  
-- Recommended: **Jupyter Notebook** or **Google Colab** for GPU support  
-- Organize notebooks clearly; store datasets in a `data/` subfolder  
-- Evaluation is **human-based**  
+- Jupyter Notebook recommended for experiments  
+- Organize notebooks and save datasets in a `data/` subfolder  
+- Split dataset into **train/test (80/20%)** with stratification  
+- Use libraries like `NLTK`, `scikit-learn`, or `gensim`  
 
 ---
 
-## 🧠 Key Concepts
-
-### Machine Translation before Attention
-- Encoder-Decoder RNN models were used for translation  
-- Limitation: the last hidden state of the encoder must summarize the entire sentence → information bottleneck  
-
-### Attention Mechanism
-- Computes relevance between **query (Q)** and **key (K)** vectors  
-- Weighted sum of **value (V)** vectors forms the decoder hidden state  
-- Scaled dot-product attention formula:  
-  \[
-  \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right) V
-  \]  
-- **Multi-Head Attention**: multiple attention heads learn different relationships in parallel  
-
-### Positional Encoding
-- Addresses loss of word order information in attention models  
-- Methods:  
-  - **Sine & Cosine functions**  
-  - **Trainable positional embeddings**  
-
-### Attention for Temporal Sequences
-- Self-attention may access “future” events → risk of **data leakage**  
-- Mask future tokens with \(-\infty\) to prevent it  
-
----
-
-## 📂 Tasks
+## 📝 Tasks
 
 ### Data Preparation
-- Load dataset of English baby names and Russian translations  
-- Create **letter dictionaries** for English and Russian  
-- Encode names  
-- Split dataset: **train/valid/test = 80/10/10%**  
+- Load the dataset of tweets (positive, negative, neutral)  
+- Clean and preprocess the text (lowercasing, removing noise, punctuation)  
+- Apply stemming and lemmatization  
+- Encode text using Bag-of-Words, TF-IDF, or Word2Vec  
+- Optionally, create n-grams to capture word combinations  
 
-### RNN Encoder
-- Train 1-layer GRU or LSTM encoder on English names  
-- Use **early stopping** on validation metric  
-- Generate sample names  
+### Similarity Analysis
+- Compute **cosine similarity** between tweet vectors  
+- Identify top 10 most similar pairs for each preprocessing method  
 
-### RNN Machine Translation
-- Use trained encoder  
-- Train RNN decoder for Russian translation  
-- Loss: next-letter prediction  
-- Evaluation:  
-  - Plot training/validation loss  
-  - Translate examples and check realism  
-  - Compute **perplexity** on test set  
-
-### Attention Machine Translation
-- Implement **decoder with attention** (no built-in library)  
-- Train and evaluate using the same steps as RNN MT  
-- Compare results with RNN MT  
-
-### Positional Encoding
-- Implement **sine/cosine encoding** and **trainable weights**  
-- Train encoder and attention decoder with both methods  
-- Visualize learned positional embeddings  
-- Compare pros/cons  
-
-### Multi-Head Attention
-- Implement **3 attention heads**  
-- Visualize attention matrices during training  
-- Train translation model  
-- Analyze attention patterns (e.g., diagonal shifts in some heads)  
+### Machine Learning
+- Train classifiers (e.g., Logistic Regression, Random Forest, SVM)  
+- Evaluate using accuracy and other relevant metrics  
+- Compare results for different preprocessing and vectorization methods  
 
 ---
 
-## 🎁 Bonus Part
-- Implement simplified **Transformer** for name translation  
-- Convert names to n-grams and evaluate with **BLEU metric**  
-
----
-
-## 📚 References
-- “Attention is All You Need”, Vaswani et al., 2017  
-- BERT, GPT, DALL-E architectures  
-- Masked attention and Transformer tutorials  
-
----
-
-## 💡 Feedback
-Please leave feedback to help improve the project experience.
+## 🎁 Bonus Tasks
+- Use **Word2Vec** embeddings to improve vector representation  
+- Experiment with advanced models to improve accuracy  
+- Achieve higher test set accuracy (target: 0.851–0.873)  
