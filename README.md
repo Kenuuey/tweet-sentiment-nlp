@@ -1,27 +1,26 @@
-# Generative Models 🎨
+# Attention Mechanism 🧠
 
 ## 📌 Project Overview
-This project explores **generative models in machine learning**, focusing on **Variational AutoEncoders (VAE)** and **Generative Adversarial Networks (GAN)**.  
-You will learn how to model the underlying data distribution and generate new realistic samples, using the **MNIST dataset** for handwritten digit generation.
+This project introduces the **Attention mechanism**, a core component of modern sequence models like **Transformers**.  
+You will learn how attention works, implement positional encodings, and build machine translation models using **RNNs with attention**.  
 
 ---
 
 ## 📂 Contents
-1. **Discriminative vs Generative Models**  
-2. **Variational AutoEncoder (VAE)**  
-3. **Generative Adversarial Network (GAN)**  
-4. **Gradient Reversal Layer**  
-5. **Supervised Generative Models**  
+1. **Machine Translation before Attention**  
+2. **How Attention Works**  
+3. **Positional Encoding**  
+4. **Attention for Temporal Sequences**  
+5. **Multi-Head Attention**  
 
 ---
 
 ## 🎯 Goals
-- Understand the difference between **discriminative** and **generative** models  
-- Implement **VAE** and **GAN** architectures  
-- Explore and visualize the **latent space**  
-- Train supervised variants of generative models  
-- Learn how to control generated outputs with latent variables  
-- Understand ELBO loss for VAE and adversarial losses for GAN  
+- Understand limitations of vanilla RNNs for sequence tasks  
+- Learn **Attention**, **Self-Attention**, and **Multi-Head Attention**  
+- Implement positional encoding with sine/cosine and trainable weights  
+- Build machine translation models using RNN Encoder-Decoder with attention  
+- Visualize attention weights and analyze translation quality  
 
 ---
 
@@ -35,79 +34,82 @@ You will learn how to model the underlying data distribution and generate new re
 
 ## 🧠 Key Concepts
 
-### Discriminative vs Generative Models
-- **Discriminative models** → Learn \(P(y|x)\), classify or predict  
-- **Generative models** → Learn \(P(x)\) or \(P(x, y)\), generate realistic samples  
-- Introduce a **latent variable** \(z\) to capture underlying factors  
+### Machine Translation before Attention
+- Encoder-Decoder RNN models were used for translation  
+- Limitation: the last hidden state of the encoder must summarize the entire sentence → information bottleneck  
 
-### Variational AutoEncoder (VAE)
-- Compress input data to **latent vector** \(z\) and reconstruct input  
-- Latent space is **probabilistic**: \(z \sim N(\mu, \sigma)\)  
-- Use **ELBO loss** for training → balances reconstruction and latent distribution  
-- Tasks:  
-  - Train VAE on MNIST  
-  - Visualize latent space colored by digits  
-  - Generate a 15x15 grid of digits from latent space  
+### Attention Mechanism
+- Computes relevance between **query (Q)** and **key (K)** vectors  
+- Weighted sum of **value (V)** vectors forms the decoder hidden state  
+- Scaled dot-product attention formula:  
+  \[
+  \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right) V
+  \]  
+- **Multi-Head Attention**: multiple attention heads learn different relationships in parallel  
 
-### Generative Adversarial Network (GAN)
-- **Generator (G)** → generates fake data from random noise  
-- **Discriminator (D)** → distinguishes real vs fake data  
-- Train **adversarially**: G improves to fool D, D improves to detect fakes  
-- Tasks:  
-  - Implement Generator and Discriminator  
-  - Train GAN on MNIST  
-  - Visualize 15x15 grid of generated digits  
-  - Track generator and discriminator losses  
+### Positional Encoding
+- Addresses loss of word order information in attention models  
+- Methods:  
+  - **Sine & Cosine functions**  
+  - **Trainable positional embeddings**  
 
-### Gradient Reversal Layer
-- Combine generator and discriminator training in **single backward pass**  
-- Helps stabilize GAN training and achieve similar quality  
-
-### Supervised Generative Models
-- Conditional generation of digits based on labels  
-- Tasks:  
-  - Supervised VAE with latent vector + label  
-  - Supervised GAN to control generated digit  
-  - Visualize generated digits for all classes  
+### Attention for Temporal Sequences
+- Self-attention may access “future” events → risk of **data leakage**  
+- Mask future tokens with \(-\infty\) to prevent it  
 
 ---
 
 ## 📂 Tasks
 
-### VAE Tasks
-- Train VAE with 2D latent vector  
-- Plot latent space for each digit  
-- Generate 15x15 mesh of digits  
+### Data Preparation
+- Load dataset of English baby names and Russian translations  
+- Create **letter dictionaries** for English and Russian  
+- Encode names  
+- Split dataset: **train/valid/test = 80/10/10%**  
 
-### Supervised VAE Tasks
-- Train 1D latent VAE with labels as decoder input  
-- Generate 15x10 grid of digits  
+### RNN Encoder
+- Train 1-layer GRU or LSTM encoder on English names  
+- Use **early stopping** on validation metric  
+- Generate sample names  
 
-### GAN Tasks
-- Implement Generator and Discriminator  
-- Train GAN on MNIST  
-- Plot generator & discriminator loss curves  
-- Generate 15x15 digit grid  
+### RNN Machine Translation
+- Use trained encoder  
+- Train RNN decoder for Russian translation  
+- Loss: next-letter prediction  
+- Evaluation:  
+  - Plot training/validation loss  
+  - Translate examples and check realism  
+  - Compute **perplexity** on test set  
 
-### Gradient Reversal Tasks
-- Explain concept  
-- Implement single-step backward with gradient reversal  
+### Attention Machine Translation
+- Implement **decoder with attention** (no built-in library)  
+- Train and evaluate using the same steps as RNN MT  
+- Compare results with RNN MT  
 
-### Supervised GAN Tasks
-- Modify GAN for conditional generation  
-- Visualize 10 digits for same latent input  
+### Positional Encoding
+- Implement **sine/cosine encoding** and **trainable weights**  
+- Train encoder and attention decoder with both methods  
+- Visualize learned positional embeddings  
+- Compare pros/cons  
+
+### Multi-Head Attention
+- Implement **3 attention heads**  
+- Visualize attention matrices during training  
+- Train translation model  
+- Analyze attention patterns (e.g., diagonal shifts in some heads)  
 
 ---
 
 ## 🎁 Bonus Part
-- Explore **diffusion models** and implement a simple version on MNIST  
+- Implement simplified **Transformer** for name translation  
+- Convert names to n-grams and evaluate with **BLEU metric**  
 
 ---
 
 ## 📚 References
-- MNIST dataset: [http://yann.lecun.com/exdb/mnist/](http://yann.lecun.com/exdb/mnist/)  
-- VAE paper: Kingma & Welling, 2013  
-- GAN paper: Goodfellow et al., 2014  
+- “Attention is All You Need”, Vaswani et al., 2017  
+- BERT, GPT, DALL-E architectures  
+- Masked attention and Transformer tutorials  
 
 ---
 
